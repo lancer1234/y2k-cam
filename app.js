@@ -1,3 +1,225 @@
+const TRANSLATIONS = {
+    zh: {
+        htmlLang: 'zh-TW',
+        langBtn: 'EN',
+        langAria: 'Switch to English',
+        asciiPreviewAria: 'ASCII 相機預覽',
+        pixelPreviewAria: '像素相機預覽',
+        cameraStarting: '正在啟動相機…',
+        cameraStartingPerm: '正在啟動相機…請允許相機權限',
+        cameraDenied: '相機權限未開啟。請在瀏覽器設定允許相機，再試一次。',
+        cameraNotFound: '找不到可用的相機。請確認裝置已連接，再試一次。',
+        cameraInsecure: '請使用 HTTPS 或 localhost 開啟，才能使用相機。',
+        cameraFailed: '相機無法啟動。請關閉其他使用相機的程式，再試一次。',
+        retryCamera: '重新啟動相機',
+        effectsLabel: '效果',
+        effectsHeading: '調整效果',
+        effectsDone: '完成',
+        legendFrame: '畫面',
+        modeAscii: 'ASCII 文字',
+        modePixel: '8-bit 像素',
+        legendTone: '色調與質感',
+        themeGreen: '經典綠',
+        themeMono: '黑白灰階',
+        themeColor: '真實彩色',
+        themeCcd: 'Y2K CCD',
+        summaryTheme: { green: '經典綠', mono: '黑白', color: '彩色', ccd: 'CCD' },
+        summaryMist: ' · 柔焦',
+        blackMistOn: '黑柔焦 ON',
+        blackMistOff: '黑柔焦 OFF',
+        captureModesAria: '拍攝模式',
+        capturePhoto: '照片',
+        captureVideo: '影片',
+        lastPhotoAria: '查看上一張照片',
+        snapshotAria: '拍照並預覽照片',
+        startRecAria: '開始錄影',
+        stopRecAria: '停止錄影',
+        switchCamAria: '切換前後鏡頭',
+        hintDefault: '影片最長 15 秒 · 不含聲音',
+        hintUnsupported: '這個瀏覽器不支援錄影，仍可儲存照片。',
+        hintRecording: '錄影中 · 15 秒後自動停止',
+        hintRecFailed: '無法開始錄影，請重試或改用其他瀏覽器。',
+        photoModalAria: '照片預覽',
+        photoResultAlt: '拍攝的 Y2K 風格照片',
+        photoTip: '長按上方圖片即可「儲存至相簿」，也可以直接分享',
+        share: '分享',
+        close: '關閉',
+        videoModalAria: '錄影預覽',
+        videoTipDefault: '錄影完成後會嘗試轉成 MP4；失敗仍可儲存原始影片',
+        videoTipPreparing: '正在準備 MP4 轉換…',
+        videoTipConverting: '正在轉換 MP4…',
+        videoTipProgress: percent => `正在轉換 MP4… ${percent}%`,
+        videoTipDone: 'MP4 轉換完成，可以播放、分享或儲存',
+        videoTipFailed: 'MP4 轉換失敗，仍可分享或儲存原始影片',
+        videoConvertingAlert: '影片正在轉換成 MP4。',
+        saveVideo: '儲存影片'
+    },
+    en: {
+        htmlLang: 'en',
+        langBtn: '日本語',
+        langAria: '日本語に切替',
+        asciiPreviewAria: 'ASCII camera preview',
+        pixelPreviewAria: 'Pixel camera preview',
+        cameraStarting: 'Starting camera…',
+        cameraStartingPerm: 'Starting camera… Please allow camera access.',
+        cameraDenied: 'Camera permission denied. Allow camera access in browser settings and try again.',
+        cameraNotFound: 'No camera found. Check that a camera is connected and try again.',
+        cameraInsecure: 'Open this page over HTTPS or localhost to use the camera.',
+        cameraFailed: 'Unable to start camera. Close other apps using the camera and try again.',
+        retryCamera: 'Retry Camera',
+        effectsLabel: 'Effects',
+        effectsHeading: 'Effects',
+        effectsDone: 'Done',
+        legendFrame: 'STYLE',
+        modeAscii: 'ASCII',
+        modePixel: '8-bit Pixel',
+        legendTone: 'TONE & TEXTURE',
+        themeGreen: 'Classic Green',
+        themeMono: 'Monochrome',
+        themeColor: 'True Color',
+        themeCcd: 'Y2K CCD',
+        summaryTheme: { green: 'Green', mono: 'Mono', color: 'Color', ccd: 'CCD' },
+        summaryMist: ' · Mist',
+        blackMistOn: 'Black Mist ON',
+        blackMistOff: 'Black Mist OFF',
+        captureModesAria: 'Capture mode',
+        capturePhoto: 'Photo',
+        captureVideo: 'Video',
+        lastPhotoAria: 'View last photo',
+        snapshotAria: 'Take photo and preview',
+        startRecAria: 'Start recording',
+        stopRecAria: 'Stop recording',
+        switchCamAria: 'Switch camera',
+        hintDefault: 'Video up to 15s · No audio',
+        hintUnsupported: 'Recording is not supported in this browser. You can still take photos.',
+        hintRecording: 'Recording · Auto-stops after 15s',
+        hintRecFailed: 'Could not start recording. Try again or use another browser.',
+        photoModalAria: 'Photo preview',
+        photoResultAlt: 'Captured Y2K-style photo',
+        photoTip: 'Long-press the image above to save to Photos, or tap Share.',
+        share: 'Share',
+        close: 'Close',
+        videoModalAria: 'Video preview',
+        videoTipDefault: 'Videos convert to MP4 after recording; if it fails, you can still save the original.',
+        videoTipPreparing: 'Preparing MP4 conversion…',
+        videoTipConverting: 'Converting to MP4…',
+        videoTipProgress: percent => `Converting to MP4… ${percent}%`,
+        videoTipDone: 'MP4 ready. You can play, share, or save it.',
+        videoTipFailed: 'MP4 conversion failed. You can still share or save the original video.',
+        videoConvertingAlert: 'Video is still converting to MP4.',
+        saveVideo: 'Save Video'
+    },
+    ja: {
+        htmlLang: 'ja',
+        langBtn: '中文',
+        langAria: '切換至中文',
+        asciiPreviewAria: 'ASCII カメラプレビュー',
+        pixelPreviewAria: 'ピクセルカメラプレビュー',
+        cameraStarting: 'カメラを起動中…',
+        cameraStartingPerm: 'カメラを起動中…カメラの権限を許可してください',
+        cameraDenied: 'カメラの権限が許可されていません。ブラウザの設定で許可してから再試行してください。',
+        cameraNotFound: '使用できるカメラが見つかりません。接続を確認して再試行してください。',
+        cameraInsecure: 'カメラを使用するには HTTPS または localhost で開いてください。',
+        cameraFailed: 'カメラを起動できませんでした。カメラを使用中の他のアプリを閉じて再試行してください。',
+        retryCamera: 'カメラを再起動',
+        effectsLabel: 'エフェクト',
+        effectsHeading: 'エフェクト設定',
+        effectsDone: '完了',
+        legendFrame: 'スタイル',
+        modeAscii: 'ASCII 文字',
+        modePixel: '8-bit ピクセル',
+        legendTone: '色調・質感',
+        themeGreen: 'クラシックグリーン',
+        themeMono: 'モノクロ',
+        themeColor: 'フルカラー',
+        themeCcd: 'Y2K CCD',
+        summaryTheme: { green: 'グリーン', mono: 'モノクロ', color: 'カラー', ccd: 'CCD' },
+        summaryMist: ' · ミスト',
+        blackMistOn: 'ブラックミスト ON',
+        blackMistOff: 'ブラックミスト OFF',
+        captureModesAria: '撮影モード',
+        capturePhoto: '写真',
+        captureVideo: '動画',
+        lastPhotoAria: '最後に撮った写真を見る',
+        snapshotAria: '撮影してプレビュー',
+        startRecAria: '録画を開始',
+        stopRecAria: '録画を停止',
+        switchCamAria: 'カメラを切り替え',
+        hintDefault: '動画は最大15秒 · 音声なし',
+        hintUnsupported: 'このブラウザは録画に対応していません。写真の撮影は可能です。',
+        hintRecording: '録画中 · 15秒後に自動停止',
+        hintRecFailed: '録画を開始できませんでした。再試行するか別のブラウザでお試しください。',
+        photoModalAria: '写真プレビュー',
+        photoResultAlt: '撮影した Y2K 風の写真',
+        photoTip: '上の画像を長押しして「写真に保存」するか、そのまま共有できます',
+        share: '共有',
+        close: '閉じる',
+        videoModalAria: '動画プレビュー',
+        videoTipDefault: '録画後に MP4 変換を試みます。失敗しても元の動画を保存できます',
+        videoTipPreparing: 'MP4 変換を準備中…',
+        videoTipConverting: 'MP4 に変換中…',
+        videoTipProgress: percent => `MP4 に変換中… ${percent}%`,
+        videoTipDone: 'MP4 変換が完了しました。再生・共有・保存ができます',
+        videoTipFailed: 'MP4 変換に失敗しました。元の動画を共有または保存できます',
+        videoConvertingAlert: '動画を MP4 に変換中です。',
+        saveVideo: '動画を保存'
+    }
+};
+
+function normalizeLang(tag) {
+    const value = (tag || '').trim().toLowerCase();
+    if (value.startsWith('zh')) return 'zh';
+    if (value.startsWith('ja')) return 'ja';
+    if (value.startsWith('en')) return 'en';
+    return null;
+}
+
+function detectLanguage() {
+    let queryLang = null;
+    try {
+        queryLang = normalizeLang(new URLSearchParams(window.location?.search || '').get('lang'));
+    } catch {}
+    if (queryLang) return queryLang;
+
+    let saved = null;
+    try {
+        saved = normalizeLang(window.localStorage?.getItem('portfolio-language'));
+    } catch {}
+    if (saved) return saved;
+
+    const candidates = Array.isArray(navigator?.languages) && navigator.languages.length
+        ? navigator.languages
+        : (navigator?.language ? [navigator.language] : []);
+    if (!candidates.length) return 'zh';
+
+    for (const item of candidates) {
+        const matched = normalizeLang(item);
+        if (matched) return matched;
+    }
+    return 'en';
+}
+
+let currentLang = detectLanguage();
+let activeCameraStatusKey = 'cameraStarting';
+let activeCameraStatusRetry = false;
+let activeCaptureHintKey = 'hintDefault';
+
+function t(key, arg) {
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.zh;
+    const entry = dict[key] ?? TRANSLATIONS.zh[key];
+    return typeof entry === 'function' ? entry(arg) : entry;
+}
+
+function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
+
+function setAttr(id, attr, value) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute(attr, value);
+}
+
 const video = document.getElementById('webcam');
 const hiddenCanvas = document.getElementById('hiddenCanvas');
 const hiddenCtx = hiddenCanvas.getContext('2d', { willReadFrequently: true });
@@ -29,12 +251,70 @@ let lastFrameAt = -Infinity;
 let ccdNoiseTick = 0;
 let faceLoadPromise = null;
 const captureHint = document.getElementById('captureHint');
-const defaultCaptureHint = captureHint.textContent;
+
+function applyLanguage(lang, persist = false) {
+    currentLang = TRANSLATIONS[lang] ? lang : 'en';
+    if (document.documentElement) {
+        document.documentElement.lang = t('htmlLang');
+        if (document.documentElement.dataset) document.documentElement.dataset.lang = currentLang;
+    }
+    if (persist) {
+        try { window.localStorage?.setItem('portfolio-language', currentLang); } catch {}
+    }
+
+    setText('langToggleBtn', t('langBtn'));
+    setAttr('langToggleBtn', 'aria-label', t('langAria'));
+    setAttr('asciiCanvas', 'aria-label', t('asciiPreviewAria'));
+    setAttr('pixelCanvas', 'aria-label', t('pixelPreviewAria'));
+    setText('retryCameraBtn', t('retryCamera'));
+    setText('effectsLabel', t('effectsLabel'));
+    setText('effectsHeadingLabel', t('effectsHeading'));
+    setText('effectsDoneBtn', t('effectsDone'));
+    setText('legendFrame', t('legendFrame'));
+    setText('btnAscii', t('modeAscii'));
+    setText('btnPixel', t('modePixel'));
+    setText('legendTone', t('legendTone'));
+    setText('btnGreen', t('themeGreen'));
+    setText('btnMono', t('themeMono'));
+    setText('btnColor', t('themeColor'));
+    setText('btnCcd', t('themeCcd'));
+    setText('btnBlackMist', window.isBlackMistEnabled?.() ? t('blackMistOn') : t('blackMistOff'));
+    setAttr('captureModes', 'aria-label', t('captureModesAria'));
+    setText('capturePhotoBtn', t('capturePhoto'));
+    setText('captureVideoBtn', t('captureVideo'));
+    setAttr('lastPhotoBtn', 'aria-label', t('lastPhotoAria'));
+    setAttr('snapshotBtn', 'aria-label', t('snapshotAria'));
+    setAttr('recordBtn', 'aria-label', recordingBusy ? t('stopRecAria') : t('startRecAria'));
+    setAttr('switchCameraBtn', 'aria-label', t('switchCamAria'));
+    setAttr('photoModal', 'aria-label', t('photoModalAria'));
+    setAttr('photoResult', 'alt', t('photoResultAlt'));
+    setText('photoTip', t('photoTip'));
+    setText('sharePhotoBtn', t('share'));
+    setText('closePhotoBtn', t('close'));
+    setAttr('videoModal', 'aria-label', t('videoModalAria'));
+    setText('shareVideoBtn', t('share'));
+    setText('downloadVideoBtn', t('saveVideo'));
+    setText('closeVideoBtn', t('close'));
+
+    if (activeCameraStatusKey) {
+        setCameraStatus(t(activeCameraStatusKey), activeCameraStatusRetry, activeCameraStatusKey);
+    }
+    if (activeCaptureHintKey) {
+        captureHint.textContent = t(activeCaptureHintKey);
+    }
+    updateEffectsSummary();
+    window.updateConverterLanguage?.();
+}
+
+function cycleLanguage() {
+    const next = currentLang === 'zh' ? 'en' : (currentLang === 'en' ? 'ja' : 'zh');
+    applyLanguage(next, true);
+}
 
 function updateEffectsSummary() {
     const modeLabel = currentMode === 'ascii' ? 'ASCII' : '8-bit';
-    const themeLabel = { green: '經典綠', mono: '黑白', color: '彩色', ccd: 'CCD' }[colorTheme];
-    document.getElementById('effectsSummary').textContent = `${modeLabel} · ${themeLabel}${window.isBlackMistEnabled?.() ? ' · 柔焦' : ''}`;
+    const themeLabel = t('summaryTheme')[colorTheme];
+    document.getElementById('effectsSummary').textContent = `${modeLabel} · ${themeLabel}${window.isBlackMistEnabled?.() ? t('summaryMist') : ''}`;
 }
 
 function closeEffectsMenu() {
@@ -70,10 +350,17 @@ function updateCaptureControls() {
     document.getElementById('lastPhotoBtn').disabled = recordingBusy || !currentPhotoBlob;
 }
 
-function setCameraStatus(message, retry = false) {
+function setCameraStatus(message, retry = false, statusKey = '') {
+    activeCameraStatusKey = message ? statusKey : '';
+    activeCameraStatusRetry = retry;
     document.getElementById('cameraStatus').hidden = !message;
     document.getElementById('cameraMessage').textContent = message;
     document.getElementById('retryCameraBtn').hidden = !retry;
+}
+
+function setCaptureHint(key) {
+    activeCaptureHintKey = key;
+    captureHint.textContent = t(key);
 }
 
 function openPreviewDialog(id) {
@@ -161,7 +448,7 @@ async function initCamera() {
     cameraReady = false;
     hasRenderedFrame = false;
     updateCaptureControls();
-    setCameraStatus('正在啟動相機…請允許相機權限');
+    setCameraStatus(t('cameraStartingPerm'), false, 'cameraStartingPerm');
     stopAnimationLoop();
 
     if (currentStream) {
@@ -196,14 +483,14 @@ async function initCamera() {
         console.error('Camera access failed:', error);
         currentStream?.getTracks().forEach(track => track.stop());
         currentStream = null;
-        const message = error.name === 'NotAllowedError'
-            ? '相機權限未開啟。請在瀏覽器設定允許相機，再試一次。'
+        const statusKey = error.name === 'NotAllowedError'
+            ? 'cameraDenied'
             : error.name === 'NotFoundError'
-                ? '找不到可用的相機。請確認裝置已連接，再試一次。'
+                ? 'cameraNotFound'
                 : !window.isSecureContext
-                    ? '請使用 HTTPS 或 localhost 開啟，才能使用相機。'
-                    : '相機無法啟動。請關閉其他使用相機的程式，再試一次。';
-        setCameraStatus(message, true);
+                    ? 'cameraInsecure'
+                    : 'cameraFailed';
+        setCameraStatus(t(statusKey), true, statusKey);
     } finally {
         cameraStarting = false;
         updateCaptureControls();
@@ -764,7 +1051,7 @@ async function startRecording() {
     if (!cameraReady || !hasRenderedFrame || recordingBusy) return;
     closeEffectsMenu();
     if (!lastRenderedCanvas.captureStream || typeof MediaRecorder === 'undefined') {
-        captureHint.textContent = '這個瀏覽器不支援錄影，仍可儲存照片。';
+        setCaptureHint('hintUnsupported');
         return;
     }
 
@@ -783,9 +1070,9 @@ async function startRecording() {
         recordingBusy = true;
         updateCaptureControls();
         recordBtn.setAttribute('aria-pressed', 'true');
-        captureHint.textContent = '錄影中 · 15 秒後自動停止';
+        setCaptureHint('hintRecording');
         recordBtn.classList.add('recording');
-        recordBtn.setAttribute('aria-label', '停止錄影');
+        recordBtn.setAttribute('aria-label', t('stopRecAria'));
         recordIndicator.classList.add('show');
 
         recordingStopTimer = window.setTimeout(() => {
@@ -795,7 +1082,7 @@ async function startRecording() {
         console.error('Recording failed:', error);
         recordingStream?.getTracks().forEach(track => track.stop());
         recordingStream = null;
-        captureHint.textContent = '無法開始錄影，請重試或改用其他瀏覽器。';
+        setCaptureHint('hintRecFailed');
     }
 }
 
@@ -807,7 +1094,7 @@ function stopRecording() {
     if (mediaRecorder?.state === 'recording') mediaRecorder.stop();
     recordBtn.setAttribute('aria-pressed', 'false');
     recordBtn.classList.remove('recording');
-    recordBtn.setAttribute('aria-label', '開始錄影');
+    recordBtn.setAttribute('aria-label', t('startRecAria'));
     recordIndicator.classList.remove('show');
 }
 
@@ -820,7 +1107,7 @@ function finishRecording() {
     recordingBusy = false;
     mediaRecorder = null;
     updateCaptureControls();
-    captureHint.textContent = defaultCaptureHint;
+    setCaptureHint('hintDefault');
 
     if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
     currentVideoUrl = URL.createObjectURL(currentVideoBlob);
@@ -867,6 +1154,8 @@ function handleVisibilityChange() {
     }
 }
 
+window.y2kI18n = { t, getLang: () => currentLang, setLanguage: applyLanguage };
+window.cycleLanguage = cycleLanguage;
 window.setCaptureKind = setCaptureKind;
 window.showLastPhoto = showLastPhoto;
 window.closeEffectsMenu = closeEffectsMenu;
@@ -881,6 +1170,14 @@ window.closeModal = closeModal;
 window.toggleRecording = toggleRecording;
 window.shareCurrentVideo = shareCurrentVideo;
 window.closeVideoModal = closeVideoModal;
+
+window.addEventListener('languagechange', () => {
+    let saved = null;
+    try { saved = window.localStorage?.getItem('portfolio-language'); } catch {}
+    if (!saved) applyLanguage(detectLanguage(), false);
+});
+
+applyLanguage(currentLang, false);
 
 document.addEventListener('visibilitychange', handleVisibilityChange);
 document.addEventListener('pointerdown', event => {

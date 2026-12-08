@@ -106,16 +106,24 @@ function applyQuarterBlackMist(canvas) {
     ctx.restore();
 }
 
+function updateBlackMistLabel() {
+    blackMistButton.textContent = blackMistEnabled
+        ? (window.y2kI18n?.t('blackMistOn') || '黑柔焦 ON')
+        : (window.y2kI18n?.t('blackMistOff') || '黑柔焦 OFF');
+}
+
 function toggleBlackMist() {
     blackMistEnabled = !blackMistEnabled;
     blackMistButton.classList.toggle('active', blackMistEnabled);
-    blackMistButton.textContent = blackMistEnabled ? '黑柔焦 ON' : '黑柔焦 OFF';
+    updateBlackMistLabel();
     blackMistButton.setAttribute('aria-pressed', String(blackMistEnabled));
     window.updateEffectsSummary?.();
 }
 
 window.toggleBlackMist = toggleBlackMist;
+window.updateBlackMistLabel = updateBlackMistLabel;
 window.isBlackMistEnabled = () => blackMistEnabled;
 window.applyQuarterBlackMist = applyQuarterBlackMist;
 
 blackMistButton.setAttribute('aria-pressed', 'false');
+updateBlackMistLabel();

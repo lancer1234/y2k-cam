@@ -17,6 +17,32 @@ let convertedVideoUrl = '';
 let conversionInProgress = false;
 let conversionSerial = 0;
 let lastHandledSource = '';
+let activeVideoTipState = { key: 'videoTipDefault', arg: undefined };
+
+const FALLBACK_CONVERTER_COPY = {
+    videoTipDefault: '錄影完成後會嘗試轉成 MP4；失敗仍可儲存原始影片',
+    videoTipPreparing: '正在準備 MP4 轉換…',
+    videoTipConverting: '正在轉換 MP4…',
+    videoTipProgress: percent => `正在轉換 MP4… ${percent}%`,
+    videoTipDone: 'MP4 轉換完成，可以播放、分享或儲存',
+    videoTipFailed: 'MP4 轉換失敗，仍可分享或儲存原始影片',
+    videoConvertingAlert: '影片正在轉換成 MP4。'
+};
+
+function tr(key, arg) {
+    if (window.y2kI18n?.t) return window.y2kI18n.t(key, arg);
+    const entry = FALLBACK_CONVERTER_COPY[key];
+    return typeof entry === 'function' ? entry(arg) : entry;
+}
+
+function setVideoTip(key, arg) {
+    activeVideoTipState = { key, arg };
+    videoTip.textContent = tr(key, arg);
+}
+
+window.updateConverterLanguage = () => {
+    videoTip.textContent = tr(activeVideoTipState.key, activeVideoTipState.arg);
+};
 
 async function fetchAsBlobUrl(url, mimeType) {
     const response = await fetch(url);
@@ -48,7 +74,7 @@ async function ensureFFmpeg() {
         instance.on('progress', ({ progress }) => {
             if (!conversionInProgress || !Number.isFinite(progress)) return;
             const percent = Math.max(0, Math.min(99, Math.round(progress * 100)));
-            videoTip.textContent = `正在轉換 MP4… ${percent}%`;
+            setVideoTip('videoTipProgress', percent);
         });
 
         const [coreURL, wasmURL, classWorkerURL] = await Promise.all([
@@ -134,7 +160,7 @@ async function processLatestRecording() {
     convertedVideoBlob = null;
     const originalDownloadName = downloadVideoBtn.download;
     setConversionControls(false);
-    videoTip.textContent = '正在準備 MP4 轉換…';
+    setVideoTip('videoTipPreparing');
 
     try {
         const response = await fetch(sourceUrl);
@@ -143,7 +169,7 @@ async function processLatestRecording() {
         if (sourceBlob.type.includes('mp4')) {
             convertedVideoBlob = sourceBlob;
         } else {
-            videoTip.textContent = '正在轉換 MP4…';
+            setVideoTip('videoTipConverting');
             convertedVideoBlob = await transcodeToMp4(sourceBlob);
         }
 
@@ -154,7 +180,7 @@ async function processLatestRecording() {
         videoResult.src = convertedVideoUrl;
         downloadVideoBtn.href = convertedVideoUrl;
         downloadVideoBtn.download = 'y2k-cam.mp4';
-        videoTip.textContent = 'MP4 轉換完成，可以播放、分享或儲存';
+        setVideoTip('videoTipDone');
         setConversionControls(true);
     } catch (error) {
         console.error('MP4 conversion failed:', error);
@@ -162,7 +188,7 @@ async function processLatestRecording() {
         convertedVideoBlob = null;
         downloadVideoBtn.href = sourceUrl;
         downloadVideoBtn.download = originalDownloadName;
-        videoTip.textContent = 'MP4 轉換失敗，仍可分享或儲存原始影片';
+        setVideoTip('videoTipFailed');
         setConversionControls(true);
     } finally {
         if (serial === conversionSerial) {
@@ -176,7 +202,7 @@ async function processLatestRecording() {
 
 async function shareConvertedVideo() {
     if (conversionInProgress) {
-        alert('影片正在轉換成 MP4。');
+        alert(tr('videoConvertingAlert'));
         return;
     }
 
@@ -217,6 +243,7 @@ const modalObserver = new MutationObserver(() => {
 });
 
 modalObserver.observe(videoModal, { attributes: true, attributeFilter: ['class'] });
+window.updateConverterLanguage();
 
 window.addEventListener('pagehide', () => {
     modalObserver.disconnect();
@@ -232,4 +259,5 @@ window.addEventListener('pageshow', event => {
     conversionInProgress = false;
     lastHandledSource = '';
     modalObserver.observe(videoModal, { attributes: true, attributeFilter: ['class'] });
+window.updateConverterLanguage();
 });

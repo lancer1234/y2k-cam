@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 
-function setup({ cameraError, recorderError, portrait = false } = {}) {
+function setup({ cameraError, recorderError, portrait = false, languages, search = '' } = {}) {
     const elements = new Map();
     const tracks = [];
     const drawCalls = [];
@@ -59,14 +59,19 @@ function setup({ cameraError, recorderError, portrait = false } = {}) {
         }
     }
     const events = new Map();
-    const doc = { hidden: false, getElementById: get, createElement: element,
+    const doc = { hidden: false, documentElement: { lang: '', dataset: {} }, getElementById: get, createElement: element,
         querySelectorAll: () => [get('photoModal'), get('videoModal')],
         addEventListener: (name, fn) => events.set(name, fn) };
-    const sandbox = { document: doc, navigator: { mediaDevices: { getUserMedia: async constraints => {
+    const nav = { mediaDevices: { getUserMedia: async constraints => {
         cameraConstraints = constraints;
         if (cameraError) throw Object.assign(new Error('Camera failed'), { name: cameraError });
         return stream();
-    } } }, console: { warn() {}, error() {} }, Blob, File, URL,
+    } } };
+    if (languages) {
+        nav.languages = languages;
+        nav.language = languages[0];
+    }
+    const sandbox = { document: doc, navigator: nav, location: { search }, URLSearchParams, console: { warn() {}, error() {} }, Blob, File, URL,
         MediaRecorder: Recorder, queueMicrotask, performance,
         requestAnimationFrame: fn => { const id = ++nextId; callbacks.set(id, fn); return id; },
         cancelAnimationFrame: id => callbacks.delete(id),
@@ -213,4 +218,29 @@ test('taking a photo folds effects and makes the last-photo thumbnail available'
     assert.equal(app.get('lastPhotoThumb').src, app.get('photoResult').src);
     app.run('closeModal(); showLastPhoto()');
     assert.equal(app.get('photoModal').open, true);
+});
+test('auto-detects browser language for en, ja, zh, and unknown locales and cycles cleanly', async () => {
+    const enApp = setup({ languages: ['en-US', 'ja-JP'], cameraError: 'NotAllowedError' }); await settle();
+    assert.equal(enApp.doc.documentElement.lang, 'en');
+    assert.equal(enApp.get('effectsLabel').textContent, 'Effects');
+    assert.equal(enApp.get('effectsSummary').textContent, 'ASCII · Green');
+    assert.match(enApp.get('cameraMessage').textContent, /Camera permission denied/);
+
+    const jaApp = setup({ languages: ['ja-JP', 'en-US'], cameraError: 'NotFoundError' }); await settle();
+    assert.equal(jaApp.doc.documentElement.lang, 'ja');
+    assert.equal(jaApp.get('effectsLabel').textContent, 'エフェクト');
+    assert.equal(jaApp.get('effectsSummary').textContent, 'ASCII · グリーン');
+    assert.match(jaApp.get('cameraMessage').textContent, /使用できるカメラが見つかりません/);
+
+    const fallbackApp = setup({ languages: ['fr-FR', 'de-DE'] }); await settle();
+    assert.equal(fallbackApp.doc.documentElement.lang, 'en');
+
+    const queryApp = setup({ languages: ['zh-TW'], search: '?lang=ja' }); await settle();
+    assert.equal(queryApp.doc.documentElement.lang, 'ja');
+    queryApp.run('cycleLanguage()');
+    assert.equal(queryApp.doc.documentElement.lang, 'zh-TW');
+    queryApp.run('cycleLanguage()');
+    assert.equal(queryApp.doc.documentElement.lang, 'en');
+    queryApp.run('cycleLanguage()');
+    assert.equal(queryApp.doc.documentElement.lang, 'ja');
 });
